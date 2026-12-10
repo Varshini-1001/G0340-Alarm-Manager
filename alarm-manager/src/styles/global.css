@@ -1,0 +1,58 @@
+/* ALARM MANAGER: tokens, base, buttons.
+   Oxanium (octagonal signage capitals) for titles and labels, Saira Semi Condensed for reading text. */
+:root {
+  --black: #090d14; --graphite: #171e2b; --red: #ff3b5c; --blue: #38bdf8; --purple: #a78bfa;
+  --green: #42f5a5; --silver: #e8edf5; --amber: #ffb547;
+  --dim: rgba(232, 237, 245, 0.66); --line: rgba(232, 237, 245, 0.14);
+  --display: 'Oxanium', 'Segoe UI', system-ui, sans-serif;
+  --ui: 'Saira Semi Condensed', 'Segoe UI', system-ui, sans-serif;
+  --cut: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+}
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { background: var(--black); color: var(--silver); font: 400 17px/1.5 var(--ui); overflow: hidden; -webkit-tap-highlight-color: transparent; }
+h1, h2, p, ul, dl, dd, fieldset, legend { margin: 0; padding: 0; }
+ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+kbd { display: inline-block; min-width: 1.7em; padding: 0 0.4em; border: 1px solid rgba(56, 189, 248, 0.55); border-bottom-width: 2px; border-radius: 4px; background: rgba(9, 13, 20, 0.8); font: 600 0.8em/1.6 var(--display); text-align: center; color: var(--silver); }
+.icon { width: 1.25em; height: 1.25em; flex: none; }
+
+/* ── Buttons: an edge layer (the element) and a fill layer (::before), both chamfered ── */
+.btn { --edge: var(--blue); --fill: #0c131f; position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 46px; padding: 0.55em 1.35em; border: 0; background: var(--edge); color: var(--silver); font: 600 0.92rem/1.15 var(--display); letter-spacing: 0.09em; text-transform: uppercase; cursor: pointer; clip-path: var(--cut); transition: transform 0.12s, filter 0.2s; user-select: none; -webkit-user-select: none; }
+.btn::before { content: ''; position: absolute; inset: 1.5px; z-index: -1; background: var(--fill); clip-path: var(--cut); transition: background 0.2s; }
+.btn__text { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; }
+.btn__text small { font: 400 0.8rem/1.2 var(--ui); letter-spacing: 0; text-transform: none; opacity: 0.85; }
+.btn:focus-visible { outline: none; --edge: var(--silver); filter: drop-shadow(0 0 0 var(--silver)) drop-shadow(0 0 8px var(--silver)); }
+.switch:focus-visible, .segmented button:focus-visible, input:focus-visible { outline: 2px solid var(--silver); outline-offset: 3px; }
+.btn:active:not(:disabled) { transform: translateY(2px) scale(0.985); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; filter: saturate(0.3); }
+.btn--lg { min-height: 62px; padding: 0.7em 1.6em; font-size: 1.06rem; justify-content: flex-start; }
+
+/* Security Red: red-to-blue gradient, moving warning border, security pulse */
+.btn--red { --edge: repeating-linear-gradient(115deg, var(--red) 0 14px, var(--amber) 14px 20px); background-size: 200% 100%; color: #fff; font-weight: 800; animation: border-run 1.6s linear infinite, security-pulse 2.4s ease-out infinite; }
+.btn--red::before { inset: 2.5px; background: linear-gradient(100deg, #e11d48, var(--red) 35%, #7c5cf0 70%, var(--blue)); }
+.btn--red:hover:not(:disabled) { filter: drop-shadow(0 0 16px rgba(255, 59, 92, 0.85)); transform: translateY(-1px); }
+.btn--red:disabled { animation: none; }
+/* Cyber Blue: navigation */
+.btn--blue { --edge: var(--blue); color: var(--blue); }
+.btn--blue:hover:not(:disabled) { --fill: #10263a; color: #fff; filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.75)); }
+/* Ghost Purple: translucent glass for secondary actions */
+.btn--purple { --edge: rgba(167, 139, 250, 0.6); --fill: rgba(40, 32, 74, 0.72); color: #d6c9ff; backdrop-filter: blur(6px); }
+.btn--purple:hover:not(:disabled) { --edge: var(--purple); --fill: rgba(72, 56, 130, 0.8); color: #fff; filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.6)); }
+/* Safe Green: completed states */
+.btn--green { --edge: var(--green); --fill: #0b1f1a; color: var(--green); }
+.btn--green:hover:not(:disabled) { --fill: #103428; color: #fff; filter: drop-shadow(0 0 12px rgba(66, 245, 165, 0.7)); }
+/* Glass Icon */
+.btn--icon { width: 46px; height: 46px; min-height: 0; padding: 0; clip-path: none; border-radius: 50%; background: rgba(23, 30, 43, 0.6); border: 1px solid rgba(232, 237, 245, 0.3); backdrop-filter: blur(8px); }
+.btn--icon::before { display: none; }
+.btn--icon .icon { width: 21px; height: 21px; transition: transform 0.25s; }
+.btn--icon:hover:not(:disabled) { background: rgba(56, 189, 248, 0.2); border-color: var(--blue); }
+.btn--icon:hover:not(:disabled) .icon { transform: scale(1.2) rotate(-8deg); }
+.btn--icon:focus-visible { outline: 2px solid var(--silver); outline-offset: 3px; filter: none; }
+/* Game control (touch) */
+.btn--ctl { width: 72px; height: 72px; min-height: 0; padding: 0; clip-path: none; border-radius: 50%; border: 2px solid rgba(56, 189, 248, 0.85); background: rgba(9, 13, 20, 0.6); color: var(--blue); touch-action: none; }
+.btn--ctl::before { display: none; }
+.btn--ctl .icon { width: 30px; height: 30px; }
+.btn--ctl-sm { width: 60px; height: 60px; } .btn--ctl-sm .icon { width: 24px; height: 24px; }
+.btn--ctl-lg { width: 84px; height: 84px; } .btn--ctl-lg .icon { width: 36px; height: 36px; }
+.btn--ctl.is-down { background: var(--blue); color: var(--black); transform: scale(0.92); box-shadow: 0 0 24px rgba(56, 189, 248, 0.85); }

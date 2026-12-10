@@ -1,0 +1,8 @@
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@keyframes border-run { to { background-position: -40px 0; } }
+@keyframes security-pulse { 0% { filter: drop-shadow(0 0 0 rgba(255, 59, 92, 0.9)); } 60%, 100% { filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0)); } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes blink { 50% { opacity: 0.45; } }
+@keyframes alarm-flash { 50% { box-shadow: 0 0 26px var(--alarm); } }
+@keyframes scan { to { transform: translateY(100%); } }
